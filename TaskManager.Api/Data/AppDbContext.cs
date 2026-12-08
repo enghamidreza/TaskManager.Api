@@ -12,7 +12,7 @@ public class AppDbContext : IdentityDbContext<AppUser>
 
     public DbSet<TaskItem> Tasks => Set<TaskItem>();
     public DbSet<Category> Categories => Set<Category>();
-
+    public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
@@ -26,5 +26,9 @@ public class AppDbContext : IdentityDbContext<AppUser>
             .Property(c => c.Name)
             .HasMaxLength(50)
             .IsRequired();
+
+        builder.Entity<RefreshToken>()
+         .HasIndex(r => r.TokenHash)
+         .IsUnique();
     }
 }

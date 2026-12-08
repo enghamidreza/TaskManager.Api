@@ -29,3 +29,10 @@ public class LoginDtoValidator : AbstractValidator<LoginDto>
         RuleFor(x => x.Password).NotEmpty();
     }
 }
+public class RefreshRequestDtoValidator : AbstractValidator<RefreshRequestDto>
+{
+    public RefreshRequestDtoValidator()
+    {
+        RuleFor(x => x.RefreshToken).NotEmpty();
+    }
+}

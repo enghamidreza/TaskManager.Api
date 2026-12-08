@@ -10,6 +10,7 @@ public class AppUser : IdentityUser
     // برای ساختن یک لیست اولیه حالی :new
     //اگر نباشه خطای نال رفنس میده 
 
+    //navigation property
     public List<TaskItem> Tasks { get; set; } = new();
     public List<Category> Categories { get; set; } = new();
 }
